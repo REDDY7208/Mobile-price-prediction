@@ -1,0 +1,18 @@
+{
+  "model_name": "XGBoost",
+  "performance_summary": {
+    "test_r2": 0.7323128933176046,
+    "test_rmse": 10935.704139702179,
+    "test_mae": 8297.262792968748,
+    "test_mape": 26.56689203050514
+  },
+  "model_quality": {
+    "overall": "Fair",
+    "overfitting": "High"
+  },
+  "recommendations": [
+    "Consider regularization or more data to reduce overfitting",
+    "Consider feature engineering or trying different algorithms",
+    "High MAPE indicates significant prediction errors"
+  ]
+}

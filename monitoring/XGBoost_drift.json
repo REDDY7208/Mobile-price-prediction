@@ -1,0 +1,191 @@
+[
+  {
+    "timestamp": "2026-01-28T13:36:50.268955",
+    "total_features": 15,
+    "features_with_drift": 15,
+    "high_severity_drift": 15,
+    "medium_severity_drift": 0,
+    "drift_details": {
+      "phone_id": {
+        "drift_detected": true,
+        "mean_change": 5.0,
+        "std_change": 0.21981556446421205,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.08400602759041602,
+          "new_mean": 0.3360241103616641,
+          "ref_std": 1.0451861105636144,
+          "new_std": 0.8154379356999192
+        }
+      },
+      "brand": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000003,
+        "std_change": 0.21367171660208262,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.0589694575184465,
+          "new_mean": -0.23587783007378618,
+          "ref_std": 0.9713397672807097,
+          "new_std": 1.1788876027594464
+        }
+      },
+      "model": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000006,
+        "std_change": 0.033288541766637245,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.017016777784659032,
+          "new_mean": 0.06806711113863624,
+          "ref_std": 1.013617849039296,
+          "new_std": 1.0473597091424496
+        }
+      },
+      "ram_gb": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000002,
+        "std_change": 0.08909965433774167,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.020327890704543536,
+          "new_mean": 0.08131156281817417,
+          "ref_std": 1.002433994817027,
+          "new_std": 1.0917505172516258
+        }
+      },
+      "storage_gb": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000005,
+        "std_change": 0.25476868164791433,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.022091694090300172,
+          "new_mean": 0.0883667763612008,
+          "ref_std": 0.9687848730987746,
+          "new_std": 1.2156009180185914
+        }
+      },
+      "battery_mah": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000007,
+        "std_change": 0.025179247645623945,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.022905045893934228,
+          "new_mean": -0.09162018357573706,
+          "ref_std": 1.0147099169478997,
+          "new_std": 1.0402595492352014
+        }
+      },
+      "camera_mp": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999996,
+        "std_change": 0.05976936489325403,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.0363386310846004,
+          "new_mean": -0.14535452433840143,
+          "ref_std": 1.029172200156015,
+          "new_std": 0.9676592313868971
+        }
+      },
+      "screen_size_inch": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999997,
+        "std_change": 0.3189882798198542,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.08336084514146289,
+          "new_mean": -0.3334433805658514,
+          "ref_std": 0.9430582396886473,
+          "new_std": 1.2438827653368687
+        }
+      },
+      "state": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999994,
+        "std_change": 0.0727170577563055,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.035736601087410544,
+          "new_mean": -0.14294640434964198,
+          "ref_std": 1.0039237207476015,
+          "new_std": 1.07692609993213
+        }
+      },
+      "sales_volume": {
+        "drift_detected": true,
+        "mean_change": 4.9999999999999964,
+        "std_change": 0.02837785540335253,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.06400695438326802,
+          "new_mean": -0.25602781753307186,
+          "ref_std": 1.0175750497697722,
+          "new_std": 0.9886984521453464
+        }
+      },
+      "phone_id_div_model": {
+        "drift_detected": true,
+        "mean_change": 5.000000000000117,
+        "std_change": 0.7776689893329164,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.0008857958415389167,
+          "new_mean": 0.0035431833661557707,
+          "ref_std": 1.1258719589010417,
+          "new_std": 0.25031625050419776
+        }
+      },
+      "brand_x_model": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999989,
+        "std_change": 0.033783591623728175,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.005333836157057148,
+          "new_mean": 0.021335344628228538,
+          "ref_std": 1.0269781178941055,
+          "new_std": 0.9922831085526661
+        }
+      },
+      "brand_squared": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999992,
+        "std_change": 0.3712376745108641,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.07031959630863663,
+          "new_mean": 0.2812783852345459,
+          "ref_std": 0.9361665211804916,
+          "new_std": 1.2837068034584629
+        }
+      },
+      "model_squared": {
+        "drift_detected": true,
+        "mean_change": 4.999999999999834,
+        "std_change": 0.0869444551441614,
+        "severity": "high",
+        "details": {
+          "ref_mean": 0.0022785886878304963,
+          "new_mean": -0.009114354751321607,
+          "ref_std": 1.036907101539947,
+          "new_std": 0.9467537785614446
+        }
+      },
+      "phone_id_binned": {
+        "drift_detected": true,
+        "mean_change": 4.99999999999999,
+        "std_change": 0.12017798927297245,
+        "severity": "high",
+        "details": {
+          "ref_mean": -0.03916997413332309,
+          "new_mean": 0.15667989653329198,
+          "ref_std": 0.9940166205521531,
+          "new_std": 1.113475539314026
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,274 @@
+name: ML Pipeline CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run daily at 2 AM UTC for model retraining
+    - cron: '0 2 * * *'
+
+env:
+  PYTHON_VERSION: '3.9'
+  MODEL_REGISTRY_PATH: 'models/registry'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Cache pip dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest pytest-cov flake8 black
+    
+    - name: Lint with flake8
+      run: |
+        flake8 src/ --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 src/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+    
+    - name: Format check with black
+      run: |
+        black --check src/
+    
+    - name: Run tests
+      run: |
+        pytest tests/ -v --cov=src --cov-report=xml
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+
+  data-validation:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Validate data schema
+      run: |
+        python -c "
+        import pandas as pd
+        import sys
+        
+        # Load and validate data
+        try:
+            df = pd.read_csv('cell_phone_sales_data.csv')
+            print(f'Data shape: {df.shape}')
+            
+            # Basic validation
+            assert df.shape[0] > 0, 'Dataset is empty'
+            assert 'price' in df.columns, 'Target column missing'
+            
+            print('✅ Data validation passed')
+        except Exception as e:
+            print(f'❌ Data validation failed: {e}')
+            sys.exit(1)
+        "
+
+  model-training:
+    runs-on: ubuntu-latest
+    needs: [test, data-validation]
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Create directories
+      run: |
+        mkdir -p data models plots monitoring
+    
+    - name: Run ML pipeline
+      run: |
+        python app.py
+    
+    - name: Validate model output
+      run: |
+        python -c "
+        import os
+        import json
+        
+        # Check if model was created
+        assert os.path.exists('models/best_model.pkl'), 'Best model not found'
+        assert os.path.exists('models/model_metadata.json'), 'Model metadata not found'
+        
+        # Check model performance
+        with open('models/model_metadata.json', 'r') as f:
+            metadata = json.load(f)
+        
+        test_r2 = metadata['best_model_metrics']['Test_R2']
+        assert test_r2 > 0.5, f'Model performance too low: R² = {test_r2}'
+        
+        print(f'✅ Model validation passed - R²: {test_r2:.4f}')
+        "
+    
+    - name: Upload model artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: trained-models
+        path: |
+          models/
+          plots/
+        retention-days: 30
+
+  model-deployment:
+    runs-on: ubuntu-latest
+    needs: model-training
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Download model artifacts
+      uses: actions/download-artifact@v3
+      with:
+        name: trained-models
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install fastapi uvicorn
+    
+    - name: Test model API
+      run: |
+        # Start API in background
+        python src/mlops/api.py &
+        API_PID=$!
+        
+        # Wait for API to start
+        sleep 10
+        
+        # Test health endpoint
+        curl -f http://localhost:8000/health || exit 1
+        
+        # Test prediction endpoint
+        curl -f -X POST "http://localhost:8000/predict" \
+          -H "Content-Type: application/json" \
+          -d '{"features": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}' || exit 1
+        
+        # Stop API
+        kill $API_PID
+        
+        echo "✅ API tests passed"
+    
+    - name: Build Docker image
+      run: |
+        docker build -t cell-phone-predictor:${{ github.sha }} .
+        docker tag cell-phone-predictor:${{ github.sha }} cell-phone-predictor:latest
+    
+    - name: Test Docker container
+      run: |
+        # Run container in background
+        docker run -d -p 8000:8000 --name test-container cell-phone-predictor:latest
+        
+        # Wait for container to start
+        sleep 15
+        
+        # Test health endpoint
+        curl -f http://localhost:8000/health || exit 1
+        
+        # Stop container
+        docker stop test-container
+        docker rm test-container
+        
+        echo "✅ Docker tests passed"
+
+  monitoring:
+    runs-on: ubuntu-latest
+    needs: model-deployment
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run model monitoring
+      run: |
+        python -c "
+        from src.mlops.model_monitoring import ModelPerformanceMonitor
+        import pandas as pd
+        import pickle
+        
+        # Load model and test data
+        with open('models/best_model.pkl', 'rb') as f:
+            model = pickle.load(f)
+        
+        X_test = pd.read_csv('data/X_test.csv')
+        y_test = pd.read_csv('data/y_test.csv').iloc[:, 0]
+        
+        # Make predictions
+        y_pred = model.predict(X_test)
+        
+        # Initialize monitor
+        monitor = ModelPerformanceMonitor(model, 'best_model')
+        
+        # Log performance
+        monitor.log_performance(X_test, y_test, y_pred)
+        
+        # Generate report
+        report = monitor.generate_monitoring_report()
+        
+        print('✅ Monitoring completed')
+        print(f'Alerts: {len(report[\"alerts\"])}')
+        "
+    
+    - name: Upload monitoring reports
+      uses: actions/upload-artifact@v3
+      with:
+        name: monitoring-reports
+        path: monitoring/
+        retention-days: 90

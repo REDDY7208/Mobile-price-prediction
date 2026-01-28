@@ -1,0 +1,33 @@
+{
+  "train_shape": [
+    40,
+    15
+  ],
+  "test_shape": [
+    10,
+    15
+  ],
+  "features": [
+    "phone_id",
+    "brand",
+    "model",
+    "ram_gb",
+    "storage_gb",
+    "battery_mah",
+    "camera_mp",
+    "screen_size_inch",
+    "state",
+    "sales_volume",
+    "phone_id_div_model",
+    "brand_x_model",
+    "brand_squared",
+    "model_squared",
+    "phone_id_binned"
+  ],
+  "target_stats": {
+    "train_mean": 33802.8,
+    "train_std": 23733.09456326161,
+    "test_mean": 34239.1,
+    "test_std": 22279.824757190323
+  }
+}

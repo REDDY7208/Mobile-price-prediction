@@ -1,0 +1,7 @@
+{
+  "best_model_name": "Gradient Boosting",
+  "best_model_type": "optimized",
+  "optimization_timestamp": "2026-01-28T13:37:11.478099",
+  "cv_score": 0.7136608481037253,
+  "test_score": 0.8150472441322751
+}

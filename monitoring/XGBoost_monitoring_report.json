@@ -1,0 +1,29 @@
+{
+  "model_name": "XGBoost",
+  "report_timestamp": "2026-01-28T13:36:50.272974",
+  "performance_trend": {
+    "period_days": 30,
+    "data_points": 1,
+    "r2_trend": {
+      "current": 0.7323128933176046,
+      "mean": 0.7323128933176046,
+      "std": 0.0,
+      "min": 0.7323128933176046,
+      "max": 0.7323128933176046
+    },
+    "rmse_trend": {
+      "current": 10935.704139702179,
+      "mean": 10935.704139702179,
+      "std": 0.0,
+      "min": 10935.704139702179,
+      "max": 10935.704139702179
+    }
+  },
+  "alerts": [
+    {
+      "type": "data_drift",
+      "severity": "high",
+      "message": "High severity drift detected in 15 features"
+    }
+  ]
+}

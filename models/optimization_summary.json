@@ -1,0 +1,164 @@
+{
+  "final_best_model": "Gradient Boosting",
+  "optimization_results": {},
+  "hyperparameter_tuning": {
+    "Random Forest": {
+      "best_params": {
+        "n_estimators": 50,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": null,
+        "max_depth": 10
+      },
+      "best_cv_score": 0.5864316335479549,
+      "test_score": 0.7143432556593163
+    },
+    "Gradient Boosting": {
+      "best_params": {
+        "n_estimators": 100,
+        "min_samples_split": 10,
+        "min_samples_leaf": 2,
+        "max_depth": 7,
+        "learning_rate": 0.2
+      },
+      "best_cv_score": 0.7306097469477989,
+      "test_score": 0.8150472441322751
+    },
+    "Ridge Regression": {
+      "best_params": {
+        "solver": "auto",
+        "alpha": 10.0
+      },
+      "best_cv_score": 0.6603682766336407,
+      "test_score": 0.6693048310554806
+    },
+    "Lasso Regression": {
+      "best_params": {
+        "selection": "random",
+        "alpha": 10.0
+      },
+      "best_cv_score": 0.5629787834090656,
+      "test_score": 0.7047857387572021
+    },
+    "SVR": {
+      "best_params": {
+        "kernel": "poly",
+        "gamma": "scale",
+        "C": 100
+      },
+      "best_cv_score": -0.059180358685736276,
+      "test_score": -0.0799144970843717
+    },
+    "XGBoost": {
+      "best_params": {
+        "subsample": 0.8,
+        "n_estimators": 50,
+        "min_child_weight": 1,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.8
+      },
+      "best_cv_score": 0.6278571750636681,
+      "test_score": 0.7232971499202816
+    },
+    "LightGBM": {
+      "best_params": {
+        "subsample": 1.0,
+        "num_leaves": 31,
+        "n_estimators": 100,
+        "min_child_samples": 30,
+        "max_depth": 5,
+        "learning_rate": 0.2
+      },
+      "best_cv_score": -0.014549101734268977,
+      "test_score": -0.0004260929763559851
+    }
+  },
+  "cross_validation_results": {
+    "Random Forest": {
+      "cv_mean": 0.5660981619758898,
+      "cv_std": 0.15749472082157323,
+      "cv_scores": [
+        0.5778086948825505,
+        0.30746127950754754,
+        0.7382132965264525,
+        0.49266428330358214,
+        0.7143432556593162
+      ]
+    },
+    "Gradient Boosting": {
+      "cv_mean": 0.7136608481037253,
+      "cv_std": 0.08949546242594801,
+      "cv_scores": [
+        0.727200731318749,
+        0.5476594725658611,
+        0.7201738091878306,
+        0.7582229833139109,
+        0.8150472441322751
+      ]
+    },
+    "Ridge Regression": {
+      "cv_mean": 0.6824284031551778,
+      "cv_std": 0.17317202876169843,
+      "cv_scores": [
+        0.9334064207515563,
+        0.4615959105905102,
+        0.8115195724806061,
+        0.5363152808977361,
+        0.6693048310554806
+      ]
+    },
+    "Lasso Regression": {
+      "cv_mean": 0.6851907247626017,
+      "cv_std": 0.10330284967568029,
+      "cv_scores": [
+        0.7705754074149049,
+        0.4974097095510299,
+        0.7857232126086859,
+        0.6674595554811852,
+        0.7047857387572021
+      ]
+    },
+    "SVR": {
+      "cv_mean": -0.09001860069461351,
+      "cv_std": 0.1267742646644572,
+      "cv_scores": [
+        -0.013492748935196586,
+        -0.2893354112760256,
+        0.08532885490967723,
+        -0.15267920108715094,
+        -0.0799144970843717
+      ]
+    },
+    "XGBoost": {
+      "cv_mean": 0.5650189221044907,
+      "cv_std": 0.18899299062646635,
+      "cv_scores": [
+        0.7669191537947544,
+        0.330395740836412,
+        0.6601114043472202,
+        0.344371161623785,
+        0.7232971499202816
+      ]
+    },
+    "LightGBM": {
+      "cv_mean": -0.07446253428457075,
+      "cv_std": 0.07774491742847942,
+      "cv_scores": [
+        -0.21341938134218918,
+        -0.10462578213596685,
+        -0.026333837803951043,
+        -0.027507577164390673,
+        -0.0004260929763559851
+      ]
+    }
+  },
+  "performance_comparison": {
+    "original_model": "XGBoost",
+    "original_score": 0.7323128933176046,
+    "optimized_model": "Gradient Boosting",
+    "optimized_score": 0.8150472441322751,
+    "improvement": 0.08273435081467051,
+    "improvement_percentage": 11.297677750811982
+  }
+}

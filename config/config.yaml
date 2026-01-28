@@ -1,0 +1,48 @@
+# MLOps Configuration File
+project:
+  name: "cell_phone_price_prediction"
+  version: "1.0.0"
+  description: "ML pipeline for predicting cell phone prices"
+
+data:
+  raw_data_path: "cell_phone_sales_data.csv"
+  processed_data_dir: "data/"
+  train_test_split: 0.2
+  random_state: 42
+
+model:
+  target_column: "price"
+  feature_selection_k: 15
+  models_to_train:
+    - "linear_regression"
+    - "ridge_regression" 
+    - "lasso_regression"
+    - "random_forest"
+    - "gradient_boosting"
+    - "xgboost"
+    - "lightgbm"
+    - "svr"
+    - "neural_network"
+
+training:
+  cross_validation_folds: 5
+  hyperparameter_tuning:
+    method: "randomized"
+    n_iter: 20
+  
+preprocessing:
+  scaling_method: "standard"
+  handle_outliers: "cap"
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "cell_phone_price_prediction"
+  
+monitoring:
+  enable_drift_detection: true
+  drift_threshold: 0.1
+  
+deployment:
+  model_registry: "models/"
+  api_port: 8000
+  docker_image: "cell-phone-predictor:latest"
