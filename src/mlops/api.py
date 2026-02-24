@@ -137,8 +137,6 @@ async def root():
 @app.get("/health", response_model=HealthResponse)
 async def health_check():
     """Health check endpoint"""
-    global model, model_metadata
-    
     model_version = "unknown"
     if model_metadata:
         model_version = f"{model_metadata.get('best_model_name', 'unknown')}_v1.0"
@@ -153,8 +151,6 @@ async def health_check():
 @app.post("/predict", response_model=PredictionResponse)
 async def predict(request: PredictionRequest, background_tasks: BackgroundTasks):
     """Make a single prediction"""
-    global model, model_metadata, performance_monitor
-    
     if model is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
     
@@ -208,8 +204,6 @@ async def predict(request: PredictionRequest, background_tasks: BackgroundTasks)
 @app.post("/predict/batch", response_model=BatchPredictionResponse)
 async def predict_batch(request: BatchPredictionRequest, background_tasks: BackgroundTasks):
     """Make batch predictions"""
-    global model, model_metadata
-    
     if model is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
     
@@ -254,8 +248,6 @@ async def predict_batch(request: BatchPredictionRequest, background_tasks: Backg
 @app.get("/model/info")
 async def model_info():
     """Get model information"""
-    global model_metadata
-    
     if model_metadata is None:
         raise HTTPException(status_code=503, detail="Model metadata not available")
     
@@ -269,8 +261,6 @@ async def model_info():
 @app.get("/monitoring/drift")
 async def check_drift():
     """Check for data drift in recent predictions"""
-    global drift_detector
-    
     if drift_detector is None:
         raise HTTPException(status_code=503, detail="Drift detector not available")
     
@@ -283,8 +273,6 @@ async def check_drift():
 @app.get("/monitoring/performance")
 async def get_performance():
     """Get model performance metrics"""
-    global performance_monitor
-    
     if performance_monitor is None:
         raise HTTPException(status_code=503, detail="Performance monitor not available")
     
